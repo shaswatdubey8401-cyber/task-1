@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year wifeyyyyyyyyyy • 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0b0714;
+      --bg-2: #1b0f2e;
+      --ink: #fbf6ee;
+      --muted: #d8cbe6;
+      --gold: #f3c677;
+      --rose: #ff7aa2;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 122, 162, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(243, 198, 119, 0.2), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 110px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 52px 16px 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+      line-height: 1.05;
+      font-weight: 600;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 130px));
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .unit {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .unit strong {
+      display: block;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--gold);
+    }
+
+    .unit span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    button:active, .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      color: #190d24;
+    }
+
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    section { margin-top: 56px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      font-weight: 600;
+    }
+
+    .polaroids {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .polaroid {
+      background: #f8f2e8;
+      color: #211829;
+      padding: 12px 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1d1426;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(16, 10, 24, 0.78);
+      color: var(--gold);
+    }
+
+    .polaroid .caption {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .polaroid .date {
+      font-size: 0.78rem;
+      color: #6b5d75;
+      margin-top: 2px;
+    }
+
+    .polaroid .note {
+      font-size: 0.9rem;
+      margin-top: 6px;
+      line-height: 1.48;
+    }
+
+    .letter-box {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .envelope {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .letter-content.open { display: block; }
+
+    .finale {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(243, 198, 119, 0.16), rgba(255, 122, 162, 0.16));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
+    }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    dialog {
+      margin: auto;
+      width: min(94vw, 640px);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #170e26;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .memory-editor-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Midnight Keepsake • 2027</div>
+      <h1 id="headline">happy new year wifeyyyyyyyyyy</h1>
+      <p class="subtitle" id="subtitle">From our first date to our first night and every quiet moment in between—here is to another year of us.</p>
+
+      <div class="countdown" aria-label="Countdown to 2027">
+        <div class="unit"><strong id="days">00</strong><span>Days</span></div>
+        <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#memories">Our Memories</a>
+        <button class="btn btn-ghost" id="burstBtn" type="button">Launch Fireworks</button>
+      </div>
+    </header>
+
+    <section id="memories">
+      <div class="section-head">
+        <div>
+          <h2>Our Story in Frames &amp; Clips</h2>
+          <p class="subtitle" style="margin: 4px 0 0; font-size: 0.95rem;">Tap Customize to add photo/video paths or upload clips.</p>
+        </div>
+        <button class="btn btn-ghost" id="addMemoryBtn" type="button">+ Add Memory</button>
+      </div>
+      <div class="polaroids" id="polaroidGrid"></div>
+    </section>
+
+    <section>
+      <div class="letter-box">
+        <div class="envelope">
+          <div>
+            <h2>A Letter for My Wife</h2>
+            <p class="subtitle" style="margin: 4px 0 0; font-size: 0.95rem;">From <span id="senderName">Husband</span> to <span id="partnerName">Wifey</span></p>
+          </div>
+          <button class="btn btn-primary" id="toggleLetter" type="button">Open Envelope</button>
+        </div>
+        <div class="letter-content" id="letterBody"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="finale">
+        <h2>One Wish for Midnight</h2>
+        <p class="subtitle" id="wishText" style="margin-top: 10px;">Happy New Year wifeyyyyyyyyyy—may every sunrise bring us closer.</p>
+        <button class="btn btn-primary" id="celebrateBtn" type="button">Make a Wish</button>
+      </div>
+    </section>
+  </div>
+
+  <button class="btn btn-primary fab" id="openEditor" type="button">Customize</button>
+
+  <dialog id="editorModal">
+    <form method="dialog" id="editorForm">
+      <h2 style="margin-bottom: 14px;">Customize Memories &amp; Notes</h2>
+
+      <div class="field">
+        <label for="inHeadline">Headline</label>
+        <input id="inHeadline" required />
+      </div>
+      <div class="field">
+        <label for="inSubtitle">Subtitle</label>
+        <textarea id="inSubtitle" rows="2"></textarea>
+      </div>
+      <div class="field">
+        <label for="inSender">Your Name</label>
+        <input id="inSender" />
+      </div>
+      <div class="field">
+        <label for="inPartner">Partner's Name</label>
+        <input id="inPartner" />
+      </div>
+      <div class="field">
+        <label for="inLetter">Love Letter</label>
+        <textarea id="inLetter" rows="5"></textarea>
+      </div>
+      <div class="field">
+        <label for="inWish">Midnight Wish</label>
+        <input id="inWish" />
+      </div>
+
+      <div id="memoryEditors"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset Defaults</button>
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-primary" id="saveBtn" type="button">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "hny_2027_wifey_v2";
+
+    function svgPlaceholder(label, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b0f2e"/><stop offset="100%" stop-color="${accent}"/>
+        </linearGradient></defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <circle cx="650" cy="130" r="110" fill="rgba(255,255,255,0.12)"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fbf6ee" font-family="Georgia,serif" font-size="44">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_STATE = {
+      headline: "happy new year wifeyyyyyyyyyy",
+      subtitle: "From our first date to our first night and every quiet moment in between—here is to another year of us.",
+      sender: "Husband",
+      partner: "Wifey",
+      letter: "Happy New Year wifeyyyyyyyyyy.\n\nI still remember the nervousness of our first date, the warmth of our first night, and all the tiny moments we shared that made me fall for you all over again.\n\nHere is to 2027—more laughter, deeper peace, and always choosing each other.",
+      wish: "Happy New Year wifeyyyyyyyyyy—may every sunrise bring us closer.",
+      memories: [
+        {
+          title: "Our First Date",
+          date: "Chapter 01",
+          note: "The nervousness, the stolen glances, and knowing I wanted more time with you.",
+          type: "image",
+          src: "./first-date.jpg",
+          fallback: svgPlaceholder("Our First Date", "#8f3b64"),
+          tilt: "-2deg"
+        },
+        {
+          title: "First Night",
+          date: "Chapter 02",
+          note: "Quiet conversations, holding you close, and a night I will never forget.",
+          type: "video",
+          src: "./first-night.mp4",
+          poster: svgPlaceholder("First Night", "#9c6b26"),
+          tilt: "2deg"
+        },
+        {
+          title: "Moments We Shared",
+          date: "Favorite Clips",
+          note: "Add ./moments.mp4 to your GitHub repo or upload a video clip in Customize.",
+          type: "video",
+          src: "./moments.mp4",
+          poster: svgPlaceholder("Moments We Shared", "#4a438a"),
+          tilt: "-1.5deg"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render() {
+      document.getElementById("headline").textContent = state.headline;
+      document.getElementById("subtitle").textContent = state.subtitle;
+      document.getElementById("senderName").textContent = state.sender;
+      document.getElementById("partnerName").textContent = state.partner;
+      document.getElementById("letterBody").textContent = state.letter;
+      document.getElementById("wishText").textContent = state.wish;
+
+      const grid = document.getElementById("polaroidGrid");
+      grid.innerHTML = "";
+      state.memories.forEach((m) => {
+        const card = document.createElement("article");
+        card.className = "polaroid";
+        card.style.setProperty("--tilt", m.tilt || "0deg");
+
+        const mediaHtml = m.type === "video"
+          ? `<video src="${escapeHtml(m.src)}" poster="${escapeHtml(m.poster || svgPlaceholder(m.title, "#4a438a"))}" controls playsinline preload="metadata"></video>`
+          : `<img src="${escapeHtml(m.src)}" alt="${escapeHtml(m.title)}" />`;
+
+        card.innerHTML = `
+          <div class="media-frame">
+            <span class="badge">${m.type === "video" ? "Video" : "Photo"}</span>
+            ${mediaHtml}
+          </div>
+          <div class="caption">${escapeHtml(m.title)}</div>
+          <div class="date">${escapeHtml(m.date)}</div>
+          <p class="note">${escapeHtml(m.note)}</p>
+        `;
+
+        const img = card.querySelector("img");
+        if (img) {
+          img.addEventListener("error", () => {
+            img.src = m.fallback || svgPlaceholder(m.title, "#8f3b64");
+          }, { once: true });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    const toggleLetterBtn = document.getElementById("toggleLetter");
+    const letterBody = document.getElementById("letterBody");
+    toggleLetterBtn.addEventListener("click", () => {
+      const open = letterBody.classList.toggle("open");
+      toggleLetterBtn.textContent = open ? "Close Envelope" : "Open Envelope";
+    });
+
+    const modal = document.getElementById("editorModal");
+    const memoryEditors = document.getElementById("memoryEditors");
+    let draftMemories = [];
+
+    function openCustomizer() {
+      document.getElementById("inHeadline").value = state.headline;
+      document.getElementById("inSubtitle").value = state.subtitle;
+      document.getElementById("inSender").value = state.sender;
+      document.getElementById("inPartner").value = state.partner;
+      document.getElementById("inLetter").value = state.letter;
+      document.getElementById("inWish").value = state.wish;
+      draftMemories = structuredClone(state.memories);
+      renderMemoryEditors();
+      modal.showModal();
+    }
+
+    document.getElementById("openEditor").addEventListener("click", openCustomizer);
+    document.getElementById("addMemoryBtn").addEventListener("click", () => {
+      draftMemories = structuredClone(state.memories);
+      draftMemories.push({
+        title: "New Moment",
+        date: "Memory",
+        note: "Another reason I love you.",
+        type: "image",
+        src: svgPlaceholder("New Moment", "#6b3f7a"),
+        tilt: "1deg"
+      });
+      document.getElementById("inHeadline").value = state.headline;
+      document.getElementById("inSubtitle").value = state.subtitle;
+      document.getElementById("inSender").value = state.sender;
+      document.getElementById("inPartner").value = state.partner;
+      document.getElementById("inLetter").value = state.letter;
+      document.getElementById("inWish").value = state.wish;
+      renderMemoryEditors();
+      modal.showModal();
+    });
+
+    function renderMemoryEditors() {
+      memoryEditors.innerHTML = "";
+      draftMemories.forEach((m, idx) => {
+        const box = document.createElement("div");
+        box.className = "memory-editor-card";
+        box.innerHTML = `
+          <div class="field"><label>Memory ${idx + 1} Title</label><input data-k="title" data-i="${idx}" value="${escapeHtml(m.title)}"></div>
+          <div class="field"><label>Date / Tag</label><input data-k="date" data-i="${idx}" value="${escapeHtml(m.date)}"></div>
+          <div class="field"><label>Media Type</label>
+            <select data-k="type" data-i="${idx}">
+              <option value="image" ${m.type === "image" ? "selected" : ""}>Photo</option>
+              <option value="video" ${m.type === "video" ? "selected" : ""}>Video</option>
+            </select>
+          </div>
+          <div class="field"><label>File Path or URL (e.g. ./first-night.mp4)</label><input data-k="src" data-i="${idx}" value="${escapeHtml(m.src)}"></div>
+          <div class="field"><label>Note</label><input data-k="note" data-i="${idx}" value="${escapeHtml(m.note)}"></div>
+          <div class="field"><label>Upload Photo or Video from Device</label>
+            <input type="file" accept="image/*,video/*" data-file="${idx}">
+          </div>
+        `;
+        memoryEditors.appendChild(box);
+      });
+
+      memoryEditors.querySelectorAll("input[data-k], select[data-k]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          draftMemories[e.target.dataset.i][e.target.dataset.k] = e.target.value;
+        });
+      });
+
+      memoryEditors.querySelectorAll("input[type=file]").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const isVideo = file.type.startsWith("video/");
+          const idx = e.target.dataset.file;
+          draftMemories[idx].type = isVideo ? "video" : "image";
+          if (isVideo) {
+            draftMemories[idx].src = URL.createObjectURL(file);
+          } else {
+            const reader = new FileReader();
+            reader.onload = () => { draftMemories[idx].src = reader.result; };
+            reader.readAsDataURL(file);
+          }
+        });
+      });
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      state = {
+        headline: document.getElementById("inHeadline").value.trim() || DEFAULT_STATE.headline,
+        subtitle: document.getElementById("inSubtitle").value.trim() || DEFAULT_STATE.subtitle,
+        sender: document.getElementById("inSender").value.trim() || DEFAULT_STATE.sender,
+        partner: document.getElementById("inPartner").value.trim() || DEFAULT_STATE.partner,
+        letter: document.getElementById("inLetter").value || DEFAULT_STATE.letter,
+        wish: document.getElementById("inWish").value.trim() || DEFAULT_STATE.wish,
+        memories: draftMemories
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      render();
+      modal.close();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      render();
+      modal.close();
+    });
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnBurst(x = Math.random() * canvas.width, y = Math.random() * canvas.height * 0.55) {
+      const colors = ["#f3c677", "#ff7aa2", "#a8e6cf", "#ffd3b6", "#ffffff"];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.016;
+        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById("burstBtn").addEventListener("click", () => { spawnBurst(); spawnBurst(); });
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      for (let i = 0; i < 4; i++) setTimeout(() => spawnBurst(), i * 180);
+    });
+
+    render();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    loop();
+  </script>
+</body>
+</html>
